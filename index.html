@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤️ Cardiovascular System I | HC1003</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #ffc9c9 0%, #ffe0e0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .game-container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 200, 200, 0.8);
+            border-radius: 48px;
+            box-shadow: 0 20px 40px rgba(200, 100, 100, 0.2), inset 0 2px 2px rgba(255, 255, 255, 0.8);
+            padding: 24px;
+        }
+
+        /* start screen, game screen, end screen panels */
+        .panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 24px;
+            border-radius: 36px;
+            background: rgba(255, 240, 240, 0.7);
+            border: 1px solid #ffb5b5;
+            box-shadow: inset 0 0 30px #ffe0e0;
+            color: #b24d4d;
+            transition: all 0.2s ease;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        h1, h2 {
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.7);
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            background: linear-gradient(135deg, #cc5555, #a53a3a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            color: #b25a5a;
+            margin-bottom: 40px;
+            border-bottom: 2px dashed #ffb5b5;
+            padding-bottom: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(145deg, #ffb5b5, #ff9f9f);
+            border: none;
+            border-radius: 60px;
+            padding: 16px 42px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #802e2e;
+            border: 1px solid #ffd6d6;
+            box-shadow: 0 10px 0 #b26b6b, 0 8px 20px rgba(200, 100, 100, 0.2);
+            cursor: pointer;
+            transition: 0.1s linear;
+            letter-spacing: 0.5px;
+            margin: 16px 0;
+        }
+
+        .btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 4px 0 #b26b6b, 0 8px 18px rgba(200, 100, 100, 0.2);
+        }
+
+        .btn-small {
+            padding: 10px 28px;
+            font-size: 1.1rem;
+        }
+
+        /* timer and score row */
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            background: #ffe0e0e0;
+            padding: 20px 28px;
+            border-radius: 120px;
+            margin-bottom: 30px;
+            border: 1px solid #ffb5b5;
+            font-weight: 600;
+            font-size: 1.6rem;
+            backdrop-filter: blur(4px);
+            color: #b24d4d;
+        }
+
+        .timer {
+            background: #ffc9c9;
+            padding: 8px 32px;
+            border-radius: 40px;
+            box-shadow: inset 0 -2px 5px #d99f9f, 0 4px 8px rgba(0, 0, 0, 0.05);
+            color: #8a3a3a;
+            font-family: 'Courier New', monospace;
+            font-size: 2rem;
+            border: 1px solid #ff9f9f;
+        }
+
+        .score {
+            background: #ffc9c9;
+            padding: 8px 32px;
+            border-radius: 40px;
+            box-shadow: inset 0 -2px 5px #d99f9f;
+            color: #8a3a3a;
+        }
+
+        .question-text {
+            font-size: 1.9rem;
+            font-weight: 500;
+            line-height: 1.4;
+            background: #fff0f0b0;
+            width: 100%;
+            padding: 32px 30px;
+            border-radius: 70px;
+            margin: 20px 0 30px;
+            border: 1px solid #ffb5b5;
+            box-shadow: inset 0 0 30px #ffe0e0;
+            text-shadow: 0 1px 2px white;
+            color: #802e2e;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            background: #fff0f0b0;
+            border: 2px solid #ffb5b5;
+            border-radius: 60px;
+            padding: 22px 16px;
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #802e2e;
+            text-align: left;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 6px 0 #d99f9f, 0 6px 12px rgba(200, 100, 100, 0.1);
+            cursor: pointer;
+            transition: 0.08s linear;
+            word-break: break-word;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #ffe0e0;
+            border-color: #ff8a8a;
+        }
+
+        .option-btn.selected {
+            background: #ffb5b5;
+            border: 3px solid #a53a3a;
+            color: #4d1e1e;
+            box-shadow: 0 0 20px #ffb5b5;
+        }
+
+        .option-btn.correct {
+            background: #8fca8f;
+            border-color: #2d7a2d;
+            box-shadow: 0 0 20px #90ee90;
+            color: #1e401e;
+        }
+
+        .option-btn.wrong {
+            background: #f9b8b8;
+            border-color: #cc6464;
+            opacity: 0.9;
+            color: #4d1e1e;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .explanation-box {
+            background: #ffe0e0b0;
+            border-left: 10px solid #ffaa5e;
+            padding: 24px 28px;
+            border-radius: 50px;
+            margin: 25px 0 15px;
+            font-size: 1.3rem;
+            line-height: 1.5;
+            width: 100%;
+            backdrop-filter: blur(4px);
+            border: 1px solid #ffaa5e;
+            color: #802e2e;
+        }
+
+        .next-btn {
+            background: linear-gradient(145deg, #8fca8f, #6fb06f);
+            box-shadow: 0 8px 0 #3f7a3f, 0 8px 20px rgba(0, 0, 0, 0.1);
+            padding: 18px 60px;
+            font-size: 1.8rem;
+            margin-top: 15px;
+            border: 1px solid #b0e6b0;
+            color: #1a3f1a;
+        }
+
+        .final-score {
+            font-size: 4rem;
+            background: linear-gradient(135deg, #cc5555, #a53a3a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 15px 0;
+        }
+
+        .play-again-btn {
+            background: linear-gradient(145deg, #ffb5b5, #ff9f9f);
+            border-color: #ffd6d6;
+            color: #802e2e;
+        }
+
+        .footer-credit {
+            margin-top: 30px;
+            color: #b26b6b;
+            font-size: 0.95rem;
+        }
+
+        .progress-indicator {
+            font-size: 1.2rem;
+            color: #a53a3a;
+            margin-top: 10px;
+            background: #ffe0e0;
+            padding: 8px 20px;
+            border-radius: 40px;
+            border: 1px solid #ffb5b5;
+        }
+
+        @media (max-width: 700px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .question-text { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container" id="gameContainer">
+
+    <!-- START SCREEN -->
+    <div id="startScreen" class="panel">
+        <h1>❤️ CARDIOVASCULAR<span style="font-size:2.5rem;"> I</span></h1>
+        <div class="subhead">HC1003 · Heart & Circulation · 15 Questions</div>
+        <button class="btn" id="startBtn">▶  START QUIZ</button>
+        <div class="footer-credit">designed for Ms. Samantha Chan</div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="gameScreen" class="panel hidden">
+        <div class="stats-bar">
+            <span class="score" id="scoreDisplay">🏆 0</span>
+            <span class="timer" id="timerDisplay">⏳ 60s</span>
+        </div>
+        <div id="questionText" class="question-text">Loading question...</div>
+        <div id="optionsContainer" class="options-grid"></div>
+        <div id="explanationBox" class="explanation-box hidden"></div>
+        <button class="btn next-btn hidden" id="nextBtn">➡️ NEXT QUESTION</button>
+        <div id="progressIndicator" class="progress-indicator hidden">Question <span id="currentQNum">1</span> of 15</div>
+    </div>
+
+    <!-- END SCREEN -->
+    <div id="endScreen" class="panel hidden">
+        <h1>✅ QUIZ COMPLETE</h1>
+        <div id="finalScoreMessage" class="final-score">0 / 15</div>
+        <div style="font-size:1.6rem; margin:30px;">Great work, future cardiologist!</div>
+        <button class="btn play-again-btn" id="playAgainBtn">🔄 PLAY AGAIN</button>
+    </div>
+
+</div>
+
+<script>
+(function() {
+    // ---------- CARDIOVASCULAR QUESTION POOL (ALL 15 questions) ----------
+    const fullQuestionPool = [
+        {
+            question: "What is the primary function of capillaries in the cardiovascular system?",
+            options: [
+                "To carry oxygenated blood away from the heart",
+                "To serve as exchange vessels for nutrients, gases, and waste between blood and tissues",
+                "To deliver deoxygenated blood back to the heart",
+                "To generate the pressure needed for blood flow"
+            ],
+            correct: 1,
+            explanation: "Capillaries are microscopic thin-walled vessels that permit exchange of nutrients, dissolved gases, and waste products between blood and surrounding tissues."
+        },
+        {
+            question: "Activation of the sympathetic nervous system on the heart will produce which of the following effects?",
+            options: [
+                "Decreased heart rate and decreased contractility via stimulation of the SA node",
+                "Increased heart rate and increased contractility via stimulation of the myocardium",
+                "Decreased heart rate and increased contractility via suppression of the AV node",
+                "Increased heart rate and decreased contractility via vagus nerve stimulation"
+            ],
+            correct: 1,
+            explanation: "Sympathetic nerves increase heart rate by stimulating SA/AV nodes and strengthen ventricular contraction by stimulating the myocardium."
+        },
+        {
+            question: "Which blood pressure reading would be considered within the normal range for a healthy adult at rest?",
+            options: [
+                "90/50 mmHg",
+                "120/80 mmHg",
+                "160/100 mmHg",
+                "70/40 mmHg"
+            ],
+            correct: 1,
+            explanation: "Normal resting blood pressure for a healthy adult is typically around 120/80 mmHg."
+        },
+        {
+            question: "Which of the following changes would increase peripheral resistance and therefore tend to elevate blood pressure?",
+            options: [
+                "Decreased blood viscosity",
+                "Increased vessel diameter",
+                "Decreased vessel diameter",
+                "Shorter total vessel length"
+            ],
+            correct: 2,
+            explanation: "Decreased vessel diameter (vasoconstriction) increases resistance. Peripheral resistance is directly affected by vessel diameter, blood viscosity, and total vessel length."
+        },
+        {
+            question: "Through which structures does blood flow immediately after leaving the right ventricle?",
+            options: [
+                "Aorta",
+                "Pulmonary veins",
+                "Pulmonary artery",
+                "Superior vena cava"
+            ],
+            correct: 2,
+            explanation: "Blood leaves the right ventricle through the pulmonary artery, which carries deoxygenated blood to the lungs."
+        },
+        {
+            question: "What is the correct sequence of blood flow through the heart and lungs?",
+            options: [
+                "Right atrium → left ventricle → pulmonary artery → lungs → pulmonary veins → right ventricle",
+                "Right atrium → right ventricle → pulmonary artery → lungs → pulmonary veins → left atrium",
+                "Left atrium → left ventricle → aorta → lungs → pulmonary veins → right atrium",
+                "Right ventricle → right atrium → pulmonary veins → lungs → pulmonary artery → left ventricle"
+            ],
+            correct: 1,
+            explanation: "Deoxygenated blood enters right atrium → right ventricle → pulmonary artery → lungs → pulmonary veins → left atrium."
+        },
+        {
+            question: "Which property is unique to pacemaker cells of the cardiac conduction system?",
+            options: [
+                "They require neural stimulation to initiate contraction",
+                "They exhibit auto-rhythmicity and generate electrical impulses spontaneously",
+                "They are found only in the ventricles",
+                "They have the slowest rate of depolarization in the heart"
+            ],
+            correct: 1,
+            explanation: "Pacemaker cells (especially in SA node) have automaticity - they spontaneously depolarize and generate action potentials without external stimulation."
+        },
+        {
+            question: "During the plateau phase (Phase 2) of a ventricular myocyte action potential, what ion movements maintain the membrane potential near 0 mV?",
+            options: [
+                "Sodium influx equals potassium efflux",
+                "Calcium influx balances potassium efflux",
+                "Calcium efflux balances sodium influx",
+                "Chloride influx equals sodium efflux"
+            ],
+            correct: 1,
+            explanation: "The plateau phase is maintained by slow calcium influx that balances potassium efflux, prolonging depolarization."
+        },
+        {
+            question: "What event marks the beginning of ventricular systole?",
+            options: [
+                "Opening of the semilunar valves",
+                "Closure of the atrioventricular valves",
+                "Peak of the atrial contraction",
+                "Opening of all heart valves simultaneously"
+            ],
+            correct: 1,
+            explanation: "Ventricular systole begins with closure of AV valves (producing first heart sound), as ventricles start to contract."
+        },
+        {
+            question: "Which statement accurately describes isovolumetric contraction?",
+            options: [
+                "Blood is ejected forcefully into the aorta and pulmonary artery",
+                "All heart valves are closed and ventricular volume remains constant while pressure rises",
+                "Ventricles are filling passively from the atria",
+                "Semilunar valves are open and AV valves are closed"
+            ],
+            correct: 1,
+            explanation: "During isovolumetric contraction, all valves are closed, ventricular volume doesn't change, but pressure increases rapidly."
+        },
+        {
+            question: "If end-diastolic volume (EDV) is 140 mL and end-systolic volume (ESV) is 70 mL, what is the stroke volume?",
+            options: [
+                "210 mL",
+                "140 mL",
+                "70 mL",
+                "2 mL"
+            ],
+            correct: 2,
+            explanation: "Stroke Volume = EDV - ESV = 140 mL - 70 mL = 70 mL"
+        },
+        {
+            question: "Cardiac output is determined by which two factors?",
+            options: [
+                "Heart rate and peripheral resistance",
+                "Stroke volume and heart rate",
+                "End-diastolic volume and contractility",
+                "Afterload and preload"
+            ],
+            correct: 1,
+            explanation: "Cardiac Output (CO) = Heart Rate (HR) × Stroke Volume (SV)"
+        },
+        {
+            question: "What is the definition of preload in cardiac physiology?",
+            options: [
+                "The resistance the ventricles must overcome to eject blood",
+                "The strength of cardiac muscle contraction",
+                "The volume of blood filling the ventricles before contraction (venous return)",
+                "The amount of blood remaining in the ventricles after systole"
+            ],
+            correct: 2,
+            explanation: "Preload is the volume of blood that fills the ventricles before contraction - it represents venous return."
+        },
+        {
+            question: "Interruption of blood supply to heart muscle tissue through the coronary arteries may result in:",
+            options: [
+                "Angina pectoris (partial blockage) or myocardial infarction (complete blockage)",
+                "Immediate increase in cardiac output",
+                "Vasodilation of all peripheral vessels",
+                "Decreased afterload and increased stroke volume"
+            ],
+            correct: 0,
+            explanation: "Partial blockage causes angina pectoris (chest pain); complete blockage causes myocardial infarction (heart attack) with tissue necrosis."
+        },
+        {
+            question: "Which vessel carries deoxygenated blood from the upper body to the right atrium?",
+            options: [
+                "Pulmonary vein",
+                "Aorta",
+                "Superior vena cava",
+                "Pulmonary artery"
+            ],
+            correct: 2,
+            explanation: "The superior vena cava returns deoxygenated blood from the upper body to the right atrium."
+        }
+    ];
+
+    // ---------- GAME STATE ----------
+    let currentQuestions = [];           // Will hold all 15 questions (shuffled order)
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let timerInterval = null;
+    let timeLeft = 60;
+    const TIME_PER_Q = 60;
+    let answerLocked = false;
+    let correctAnswerIndex = -1;
+
+    // DOM elements
+    const startScreen = document.getElementById('startScreen');
+    const gameScreen = document.getElementById('gameScreen');
+    const endScreen = document.getElementById('endScreen');
+    const startBtn = document.getElementById('startBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const playAgainBtn = document.getElementById('playAgainBtn');
+    const questionText = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const explanationBox = document.getElementById('explanationBox');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const finalScoreMessage = document.getElementById('finalScoreMessage');
+    const progressIndicator = document.getElementById('progressIndicator');
+    const currentQNum = document.getElementById('currentQNum');
+
+    // Fisher-Yates shuffle
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    // Prepare quiz: use ALL 15 questions, shuffle order, and randomize answer positions
+    function prepareQuiz() {
+        // Shuffle the order of questions
+        const shuffledQuestions = shuffleArray([...fullQuestionPool]);
+        
+        // For each question, completely randomize options AND track correct index
+        currentQuestions = shuffledQuestions.map(q => {
+            // Create array of {text, isCorrect}
+            const optionObjects = q.options.map((opt, idx) => ({
+                text: opt,
+                isCorrect: (idx === q.correct)
+            }));
+            
+            // Shuffle options randomly
+            shuffleArray(optionObjects);
+            
+            // Find new correct index (0-3)
+            const newCorrectIdx = optionObjects.findIndex(opt => opt.isCorrect);
+            
+            // Extract just the text for display
+            const shuffledOptions = optionObjects.map(opt => opt.text);
+            
+            return {
+                question: q.question,
+                options: shuffledOptions,
+                correct: newCorrectIdx, // Now randomly distributed (0,1,2, or 3)
+                explanation: q.explanation
+            };
+        });
+        
+        // Log distribution for debugging (can be removed)
+        console.log("Correct answer distribution (15 questions):", 
+            currentQuestions.map(q => q.correct).reduce((acc, val) => {
+                acc[val] = (acc[val] || 0) + 1;
+                return acc;
+            }, {}));
+    }
+
+    function renderQuestion() {
+        if (currentQuestions.length === 0 || currentQuestionIndex >= currentQuestions.length) {
+            return;
+        }
+        
+        const q = currentQuestions[currentQuestionIndex];
+        questionText.innerText = q.question;
+        correctAnswerIndex = q.correct;
+
+        // Update progress indicator
+        currentQNum.innerText = currentQuestionIndex + 1;
+        progressIndicator.classList.remove('hidden');
+
+        optionsContainer.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = `${String.fromCharCode(65 + idx)}: ${opt}`;
+            btn.dataset.index = idx;
+            btn.addEventListener('click', () => handleOptionClick(idx));
+            optionsContainer.appendChild(btn);
+        });
+
+        explanationBox.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        answerLocked = false;
+
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.disabled = false;
+            btn.classList.remove('selected', 'correct', 'wrong');
+        });
+
+        resetTimer();
+    }
+
+    function resetTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timeLeft = TIME_PER_Q;
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            timeLeft -= 1;
+            updateTimerDisplay();
+            if (timeLeft <= 0) {
+                timeLeft = 0;
+                updateTimerDisplay();
+                if (!answerLocked) {
+                    handleTimeOut();
+                }
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        timerDisplay.innerText = `⏳ ${timeLeft}s`;
+        timerDisplay.style.color = timeLeft <= 10 ? '#cc6464' : '#8a3a3a';
+    }
+
+    function stopTimer() {
+        if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+    }
+
+    function handleTimeOut() {
+        if (answerLocked) return;
+        answerLocked = true;
+        stopTimer();
+
+        const optionBtns = document.querySelectorAll('.option-btn');
+        optionBtns.forEach((btn, idx) => {
+            btn.disabled = true;
+            if (idx === correctAnswerIndex) {
+                btn.classList.add('correct');
+            } else {
+                btn.classList.add('wrong');
+            }
+        });
+
+        const q = currentQuestions[currentQuestionIndex];
+        explanationBox.innerText = `⏰ Time's up! ${q.explanation}`;
+        explanationBox.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
+    }
+
+    function handleOptionClick(selectedIdx) {
+        if (answerLocked) return;
+        const q = currentQuestions[currentQuestionIndex];
+        const optionBtns = document.querySelectorAll('.option-btn');
+
+        answerLocked = true;
+        stopTimer();
+
+        optionBtns.forEach((btn, idx) => {
+            btn.disabled = true;
+            if (idx === correctAnswerIndex) {
+                btn.classList.add('correct');
+            } else if (idx === selectedIdx && idx !== correctAnswerIndex) {
+                btn.classList.add('wrong');
+            }
+            if (idx === selectedIdx) btn.classList.add('selected');
+        });
+
+        if (selectedIdx === correctAnswerIndex) {
+            score++;
+            scoreDisplay.innerText = `🏆 ${score}`;
+        }
+
+        explanationBox.innerText = q.explanation;
+        explanationBox.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
+    }
+
+    function goToNextQuestion() {
+        stopTimer();
+        if (currentQuestionIndex + 1 < currentQuestions.length) {
+            currentQuestionIndex++;
+            renderQuestion();
+        } else {
+            showEndScreen();
+        }
+    }
+
+    function showEndScreen() {
+        stopTimer();
+        gameScreen.classList.add('hidden');
+        endScreen.classList.remove('hidden');
+        finalScoreMessage.innerText = `${score} / 15`;
+    }
+
+    function startQuiz() {
+        score = 0;
+        currentQuestionIndex = 0;
+        scoreDisplay.innerText = '🏆 0';
+        prepareQuiz(); // Now uses ALL 15 questions
+
+        startScreen.classList.add('hidden');
+        endScreen.classList.add('hidden');
+        gameScreen.classList.remove('hidden');
+
+        renderQuestion();
+    }
+
+    // Event listeners
+    startBtn.addEventListener('click', startQuiz);
+    nextBtn.addEventListener('click', goToNextQuestion);
+    playAgainBtn.addEventListener('click', () => {
+        endScreen.classList.add('hidden');
+        startScreen.classList.remove('hidden');
+        stopTimer();
+    });
+})();
+</script>
+</body>
+</html>
